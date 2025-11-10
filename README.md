@@ -1,6 +1,6 @@
 # 🏠 RealEstate API -- .NET 9 + MongoDB + Clean Architecture
 
-Proyecto de ejemplo que implementa una API REST profesional con **.NET
+Proyecto que implementa una API REST profesional con **.NET
 9**, **MongoDB** y **Arquitectura Limpia**, aplicando principios SOLID,
 DTOs, Repositorios, e Inyección de Dependencias.
 
@@ -59,7 +59,7 @@ DTOs, Repositorios, e Inyección de Dependencias.
 ### 2️⃣ Clonar el proyecto
 
 ``` bash
-git clone https://github.com/tuusuario/realestate-api-clean.git
+git clone https://github.com/ZaneMasters/RealState-Backend.git
 cd realestate-api-clean
 ```
 
@@ -91,7 +91,7 @@ dotnet run --project src/Api
 
 Luego abre tu navegador en:
 
-👉 **Swagger:** <http://localhost:5000/swagger>
+👉 **Swagger:** <http://localhost:5153/swagger>
 
 ------------------------------------------------------------------------
 
@@ -144,7 +144,7 @@ Luego abre tu navegador en:
 ## 🧠 Ejemplo rápido (curl)
 
 ``` bash
-curl -X POST "http://localhost:5000/api/owner"   -H "Content-Type: application/json"   -d '{
+curl -X POST "http://localhost:5153/api/owner"   -H "Content-Type: application/json"   -d '{
         "name": "Juan Pérez",
         "address": "Calle 123",
         "photo": "https://imgur.com/juanperez.png",
