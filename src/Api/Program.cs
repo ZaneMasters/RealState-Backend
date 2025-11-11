@@ -4,6 +4,17 @@ using Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ReactPolicy", policy =>
+    {
+        policy.WithOrigins("http://localhost:3000")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
+
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -20,7 +31,6 @@ builder.Services.AddScoped<PropertyService>();
 builder.Services.AddScoped<PropertyImageService>();
 builder.Services.AddScoped<PropertyTraceService>();
 
-
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -29,6 +39,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+app.UseCors("ReactPolicy");
+
 app.UseAuthorization();
+
 app.MapControllers();
+
 app.Run();
